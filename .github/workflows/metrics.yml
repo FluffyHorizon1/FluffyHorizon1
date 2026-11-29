@@ -3,13 +3,18 @@
 # Generates github-metrics.svg into the repo root once a day.
 # Referenced in README.md as:  ![Metrics](./github-metrics.svg)
 #
-# SETUP (one-time):
-#   Create a CLASSIC Personal Access Token (read-only intent) with scopes:
-#     - read:user        (required)
-#     - repo             (only if you want PRIVATE repos included; else public_repo)
-#     - read:org         (only if you want organisation data)
-#   Add it as a repo secret named METRICS_TOKEN  (Settings -> Secrets and
-#   variables -> Actions -> New repository secret). Never put it in this file.
+# SETUP (one-time, required — this workflow has never succeeded without it):
+#   Create a CLASSIC Personal Access Token (fine-grained tokens are rejected
+#   by lowlighter/metrics; they must start with ghp_, not github_pat_).
+#   Scopes:
+#     - repo            (needed so private repos, and language data from them, are included)
+#     - read:user       (profile / private contribution metadata)
+#     - read:org        (organisation data, if any)
+#   Add it as a repo secret named METRICS_TOKEN
+#     (Settings -> Secrets and variables -> Actions -> New repository secret,
+#      or update the existing METRICS_TOKEN value).
+#   Never put the token in this file.
+#   Then run this workflow from the Actions tab (workflow_dispatch).
 
 name: Metrics
 
@@ -21,28 +26,68 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
     steps:
+      - name: Check METRICS_TOKEN
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          set +x
+          if [ -z "$METRICS_TOKEN" ]; then
+            echo "::error::METRICS_TOKEN is not set. Add a classic PAT (ghp_) as a repo secret named METRICS_TOKEN."
+            exit 1
+          fi
+          case "$METRICS_TOKEN" in
+            github_pat_*)
+              echo "::error::Fine-grained tokens are not supported by lowlighter/metrics. Create a classic PAT (starts with ghp_) instead."
+              exit 1
+              ;;
+            ghp_*)
+              ;;
+            *)
+              echo "::error::METRICS_TOKEN does not look like a classic PAT (expected prefix ghp_). Replace the secret."
+              exit 1
+              ;;
+          esac
+          code=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer $METRICS_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/user)
+          if [ "$code" != "200" ]; then
+            echo "::error::METRICS_TOKEN was rejected by GitHub (HTTP $code). Replace the secret with a valid classic PAT."
+            exit 1
+          fi
+          echo "METRICS_TOKEN looks valid."
+
       - name: Generate metrics
-        uses: lowlighter/metrics@latest
+        uses: lowlighter/metrics@v3.34
         with:
           token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
           user: FluffyHorizon1
           filename: github-metrics.svg
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Europe/London
+          output_action: commit
+          plugins_errors_fatal: no
 
           # Isometric contribution calendar (the 3D year view)
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
-          # Language breakdown
+          # Language breakdown, including private repositories the token can read
           plugin_languages: yes
           plugin_languages_details: bytes-size, percentage
           plugin_languages_limit: 8
+          plugin_languages_other: yes
 
           # Coding habits / most active hours
           plugin_habits: yes
