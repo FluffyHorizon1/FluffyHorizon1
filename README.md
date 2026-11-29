@@ -91,15 +91,17 @@ const auto current_projects = {
 
 <!--
   Cards below come from three sources:
-    1. SELF-HOSTED github-readme-stats (Vercel): stats, top-langs
-       https://github-readme-stats-dun-omega-13.vercel.app
-       count_private=true is set; private totals appear only if that
-       Vercel app also has a PAT with repo access.
-    2. Public services: streak (demolab)
-    3. GitHub Actions that GENERATE images into this repo:
+    1. GitHub Actions that GENERATE images into this repo (preferred;
+       these include private repositories via METRICS_TOKEN):
          metrics       -> github-metrics.svg           (.github/workflows/metrics.yml)
-         snake         -> "output" branch              (.github/workflows/snake.yml)
          summary cards -> profile-summary-card-output/ (.github/workflows/profile-summary-cards.yml)
+         snake         -> "output" branch              (.github/workflows/snake.yml)
+    2. SELF-HOSTED github-readme-stats (Vercel): stats, top-langs
+       https://github-readme-stats-dun-omega-13.vercel.app
+       include_all_commits=true and count_private=true are set. Private
+       and all-time totals appear only if that Vercel app has a PAT with
+       repo access. Forks are excluded from the language card.
+    3. Public services: streak (demolab)
 
   After adding or rotating the METRICS_TOKEN repo secret, run the Metrics
   and GitHub Profile Summary Cards workflows from the Actions tab.
@@ -108,11 +110,21 @@ const auto current_projects = {
 
 <div align="center">
 
-<!-- ▸ Isometric metrics  (GitHub Action: metrics.yml) -->
+<!-- ▸ Isometric metrics  (GitHub Action: metrics.yml)
+     All-time activity with private repos included; forks excluded. -->
 
 ![Metrics](./github-metrics.svg)
 
-<!-- ▸ Core stats + commit streak -->
+<!-- ▸ Profile details + stats  (GitHub Action: profile-summary-cards.yml)
+     Generated with METRICS_TOKEN so private repositories are included. -->
+
+![Profile details](https://raw.githubusercontent.com/FluffyHorizon1/FluffyHorizon1/main/profile-summary-card-output/github_dark/0-profile-details.svg)
+![Stats](https://raw.githubusercontent.com/FluffyHorizon1/FluffyHorizon1/main/profile-summary-card-output/github_dark/3-stats.svg)
+
+<!-- ▸ Core stats + commit streak (self-hosted github-readme-stats)
+     All-time commits, private included. langs_count is 10 so smaller
+     languages such as Rust can appear with their real share. Forks are
+     excluded so upstream code is not counted. -->
 
 ![GitHub Stats](https://github-readme-stats-dun-omega-13.vercel.app/api?username=FluffyHorizon1&show_icons=true&include_all_commits=true&count_private=true&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF)
 
@@ -120,7 +132,7 @@ const auto current_projects = {
 
 <!-- ▸ Top languages -->
 
-![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&count_private=true&langs_count=8&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
+![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&count_private=true&langs_count=10&exclude_repo=github-readme-stats,pwnagotchi-scs&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
 
 <!-- Trophies and the activity graph stay commented out; those public endpoints have been unreliable.
 
