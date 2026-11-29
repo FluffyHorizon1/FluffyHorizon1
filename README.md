@@ -91,45 +91,44 @@ const auto current_projects = {
 
 <!--
   Cards below come from three sources:
-    1. SELF-HOSTED github-readme-stats (Vercel): stats, top-langs, pinned repos
+    1. SELF-HOSTED github-readme-stats (Vercel): stats, top-langs
        https://github-readme-stats-dun-omega-13.vercel.app
-    2. Public services: streak (demolab), trophies, activity graph
+       count_private=true is set; private totals appear only if that
+       Vercel app also has a PAT with repo access.
+    2. Public services: streak (demolab)
     3. GitHub Actions that GENERATE images into this repo:
          metrics       -> github-metrics.svg           (.github/workflows/metrics.yml)
          snake         -> "output" branch              (.github/workflows/snake.yml)
          summary cards -> profile-summary-card-output/ (.github/workflows/profile-summary-cards.yml)
 
-  ⚠️  The Action-generated images (metrics, snake, summary cards) show as BROKEN
-      until each workflow has run once. After committing, go to the repo's
-      Actions tab, pick each workflow, and click "Run workflow" to seed them.
+  After adding or rotating the METRICS_TOKEN repo secret, run the Metrics
+  and GitHub Profile Summary Cards workflows from the Actions tab.
+  github-metrics.svg will look broken until Metrics has succeeded once.
 -->
 
 <div align="center">
 
 <!-- ▸ Isometric metrics  (GitHub Action: metrics.yml) -->
 
-<!-- ![Metrics](./github-metrics.svg)
+![Metrics](./github-metrics.svg)
 
 <!-- ▸ Core stats + commit streak -->
 
-![GitHub Stats](https://github-readme-stats-dun-omega-13.vercel.app/api?username=FluffyHorizon1&show_icons=true&include_all_commits=true&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF)
+![GitHub Stats](https://github-readme-stats-dun-omega-13.vercel.app/api?username=FluffyHorizon1&show_icons=true&include_all_commits=true&count_private=true&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF)
 
 ![GitHub Streak](https://streak-stats.demolab.com/?user=FluffyHorizon1&theme=dark&hide_border=true&background=0D1117&stroke=58A6FF&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF)
 
-<!-- ▸ Pinned flagship repos -->
-
-
 <!-- ▸ Top languages -->
 
-![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
+![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&count_private=true&langs_count=8&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
 
-<!-- ▸ Trophies -->
+<!-- Trophies and the activity graph stay commented out; those public endpoints have been unreliable.
 
-<!-- ![Trophies](https://github-profile-trophy.vercel.app/?username=FluffyHorizon1&theme=onedark&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8)
+![Trophies](https://github-profile-trophy.vercel.app/?username=FluffyHorizon1&theme=onedark&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8)
 
-<!-- ▸ Contribution activity graph -->
+![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=FluffyHorizon1&bg_color=0D1117&color=58A6FF&line=58A6FF&point=C9D1D9&area=true&hide_border=true)
 
-<!-- ![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=FluffyHorizon1&bg_color=0D1117&color=58A6FF&line=58A6FF&point=C9D1D9&area=true&hide_border=true)
+-->
 
 <!-- ▸ Profile summary cards  (GitHub Action: profile-summary-cards.yml) -->
 

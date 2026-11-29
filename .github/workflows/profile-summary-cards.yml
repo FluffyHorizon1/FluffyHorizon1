@@ -1,11 +1,14 @@
 # .github/workflows/profile-summary-cards.yml
 #
-# Generates a set of summary cards into profile-summary-card-output/ on the
-# main branch (one subfolder per theme). No extra token needed — uses the
-# built-in GITHUB_TOKEN. Referenced in README.md from the github_dark folder,
-# e.g. profile-summary-card-output/github_dark/1-repos-per-language.svg
+# Generates summary cards into profile-summary-card-output/github_dark/ on the
+# main branch. Referenced in README.md, e.g.
+#   profile-summary-card-output/github_dark/1-repos-per-language.svg
 #
-# Cards produced per theme:
+# Uses METRICS_TOKEN when that classic PAT is valid, so private repositories
+# (and their languages, including Rust) are included. Falls back to
+# GITHUB_TOKEN, which can only see public repositories.
+#
+# Cards produced (github_dark theme only, the one the README embeds):
 #   0-profile-details, 1-repos-per-language, 2-most-commit-language,
 #   3-stats, 4-productive-time
 
@@ -19,14 +22,63 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-summary-cards
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     name: Generate summary cards
     steps:
       - uses: actions/checkout@v4
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Select API token
+        id: token
+        env:
+          CANDIDATE: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          set +x
+          if [ -n "$CANDIDATE" ]; then
+            code=$(curl -sS -o /dev/null -w "%{http_code}" \
+              -H "Authorization: Bearer $CANDIDATE" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              https://api.github.com/user)
+            if [ "$code" = "200" ]; then
+              echo "use_pat=true" >> "$GITHUB_OUTPUT"
+              echo "METRICS_TOKEN is valid; private repositories will be included."
+              exit 0
+            fi
+            echo "METRICS_TOKEN was rejected (HTTP $code); falling back to GITHUB_TOKEN (public data only)."
+          else
+            echo "METRICS_TOKEN is not set; falling back to GITHUB_TOKEN (public data only)."
+          fi
+          echo "use_pat=false" >> "$GITHUB_OUTPUT"
+
+      - name: Generate summary cards (private repos included)
+        if: steps.token.outputs.use_pat == 'true'
+        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        with:
+          USERNAME: FluffyHorizon1
+          BRANCH_NAME: main
+          TIME_ZONE: Europe/London
+          THEME: github_dark
+          AUTO_PUSH: true
+
+      - name: Generate summary cards (public repos only)
+        if: steps.token.outputs.use_pat != 'true'
+        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: FluffyHorizon1
+          BRANCH_NAME: main
+          TIME_ZONE: Europe/London
+          THEME: github_dark
+          AUTO_PUSH: true
