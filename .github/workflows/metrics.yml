@@ -22,6 +22,11 @@ on:
   schedule:
     - cron: "0 0 * * *"   # daily at 00:00 UTC
   workflow_dispatch:       # lets you run it manually the first time
+    inputs:
+      calendar_only:
+        description: "Only regenerate github-languages-calendar.svg"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ concurrency:
 
 jobs:
   github-metrics:
+    if: ${{ !inputs.calendar_only }}
     runs-on: ubuntu-latest
     steps:
       - name: Check METRICS_TOKEN
@@ -91,9 +97,10 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
-          # Full-history 2D calendar (all years, not only the last one)
-          plugin_calendar: yes
-          plugin_calendar_limit: 0
+          # The 2D calendar is replaced by github-languages-calendar.svg
+          # (languages-calendar job below), which stacks each day's cell
+          # by the languages committed that day.
+          plugin_calendar: no
 
           # Language breakdown by bytes, including private repositories
           # the token can read. v3.34 caps this list at 8; 0 disables the
@@ -107,3 +114,42 @@ jobs:
           # Disabled: the habits plugin crashes on current GitHub Events
           # API payloads ("Recent coding habits Unexpected error").
           plugin_habits: no
+
+  # Contributions calendar where each day is stacked by the languages
+  # committed that day (Linguist colours, weighted by changed lines).
+  # Uses METRICS_TOKEN so private repos count; only dates, counts and
+  # language percentages are written to the SVG, never repo names or paths.
+  languages-calendar:
+    needs: github-metrics
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      # Per-commit language line counts, keyed by a hash of repo@sha,
+      # so the first run's ~1k commit lookups are not repeated daily.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/languages-calendar.json
+          key: languages-calendar-${{ github.run_id }}
+          restore-keys: languages-calendar-
+      - name: Generate github-languages-calendar.svg
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GH_USER: FluffyHorizon1
+          OUT: github-languages-calendar.svg
+        run: python scripts/languages_calendar.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-languages-calendar.svg
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Update github-languages-calendar.svg - [Skip GitHub Action]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

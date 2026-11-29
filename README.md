@@ -115,6 +115,12 @@ const auto current_projects = {
 
 ![Metrics](./github-metrics.svg)
 
+<!-- ▸ Contributions calendar by language  (GitHub Action: metrics.yml,
+     languages-calendar job). Each day is stacked by the languages
+     committed that day, in GitHub Linguist colours. -->
+
+![Contributions calendar by language](./github-languages-calendar.svg)
+
 <!-- ▸ Profile details + stats  (GitHub Action: profile-summary-cards.yml)
      Generated with METRICS_TOKEN so private repositories are included. -->
 
