@@ -122,7 +122,7 @@ const auto current_projects = {
 ![Stats](https://raw.githubusercontent.com/FluffyHorizon1/FluffyHorizon1/main/profile-summary-card-output/github_dark/3-stats.svg)
 
 <!-- ▸ Core stats + commit streak (self-hosted github-readme-stats)
-     All-time commits, private included. langs_count is 10 so smaller
+     All-time commits, private included. langs_count is 12 so smaller
      languages such as Rust can appear with their real share. Forks are
      excluded so upstream code is not counted. -->
 
@@ -132,7 +132,7 @@ const auto current_projects = {
 
 <!-- ▸ Top languages -->
 
-![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&count_private=true&langs_count=10&exclude_repo=github-readme-stats,pwnagotchi-scs&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
+![Top Languages](https://github-readme-stats-dun-omega-13.vercel.app/api/top-langs/?username=FluffyHorizon1&layout=compact&count_private=true&langs_count=12&exclude_repo=github-readme-stats,pwnagotchi-scs&theme=dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
 
 <!-- Trophies and the activity graph stay commented out; those public endpoints have been unreliable.
 
