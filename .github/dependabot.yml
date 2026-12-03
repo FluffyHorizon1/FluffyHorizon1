@@ -1,0 +1,17 @@
+# Dependabot keeps the SHA pins in .github/workflows in step with upstream
+# action releases. It updates the "# vX.Y.Z" comment along with the SHA.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(actions)"
+    groups:
+      github-actions:
+        patterns: ["*"]

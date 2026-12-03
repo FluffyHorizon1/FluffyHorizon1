@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Generate summary cards
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
           fetch-depth: 0
@@ -61,7 +61,7 @@ jobs:
 
       - name: Generate summary cards (private repos included)
         if: steps.token.outputs.use_pat == 'true'
-        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
         with:
@@ -73,7 +73,7 @@ jobs:
 
       - name: Generate summary cards (public repos only)
         if: steps.token.outputs.use_pat != 'true'
-        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
