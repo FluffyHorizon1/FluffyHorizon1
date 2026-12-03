@@ -10,7 +10,9 @@ contribution level for the day.
 
 Only aggregate data is written to the SVG: dates, contribution counts,
 language names and percentages. Repository names and file paths are never
-written out, so private repositories cannot leak through the image.
+written out, so private repositories cannot leak through the image. Error
+messages end up in the public Actions log, so they name public repositories
+only.
 
 Env: GH_TOKEN (required), GH_USER (default FluffyHorizon1),
      OUT (default github-languages-calendar.svg),
@@ -57,7 +59,9 @@ SKIP_PARTS = ("node_modules/", "vendor/", "third_party/", "dist/", "build/", ".m
               "Cargo.lock", "poetry.lock", "go.sum", "Pipfile.lock", "composer.lock")
 
 
-def req(url, body=None, accept="application/vnd.github+json"):
+def req(url, body=None, accept="application/vnd.github+json", what="GitHub API request"):
+    # `what` describes the request in error messages. The URL is not printed:
+    # it can name a private repository, and the Actions log is public.
     for attempt in range(5):
         r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None)
         r.add_header("Authorization", f"Bearer {TOKEN}")
@@ -75,12 +79,13 @@ def req(url, body=None, accept="application/vnd.github+json"):
                 continue
             if e.code in (404, 409, 451):  # empty / blocked repo
                 return None, e.headers
-            raise SystemExit(f"GitHub API error {e.code} on {url.split('?')[0]}")
+            raise SystemExit(f"GitHub API error {e.code} on {what}")
     return None, {}
 
 
 def gql(query, variables):
-    data, _ = req(API + "/graphql", {"query": query, "variables": variables})
+    data, _ = req(API + "/graphql", {"query": query, "variables": variables},
+                  what="GraphQL query")
     if not data or data.get("errors"):
         raise SystemExit("GraphQL error: " + json.dumps((data or {}).get("errors"))[:400])
     return data["data"]
@@ -131,7 +136,7 @@ CAL_Q = """query($login:String!){ user(login:$login){
     contributionCalendar{ totalContributions weeks{ contributionDays{
       date weekday contributionCount contributionLevel } } }
     commitContributionsByRepository(maxRepositories:100){
-      repository{ nameWithOwner isFork defaultBranchRef{ name } } } } } }"""
+      repository{ nameWithOwner isFork isPrivate defaultBranchRef{ name } } } } } }"""
 
 
 def main():
@@ -143,6 +148,8 @@ def main():
     since = cc["startedAt"]
     repos = [r["repository"] for r in cc["commitContributionsByRepository"]
              if r["repository"]["defaultBranchRef"]]
+    # Only repositories GitHub reports as public are named in error messages.
+    public = {r["nameWithOwner"] for r in repos if r.get("isPrivate") is False}
 
     cache = {}
     if os.path.exists(CACHE):
@@ -158,7 +165,9 @@ def main():
         page = 1
         while True:
             data, _ = req(f"{API}/repos/{full}/commits?sha={branch}&author={USER}"
-                          f"&since={since}&per_page=100&page={page}")
+                          f"&since={since}&per_page=100&page={page}",
+                          what=f"commit list of {full}" if full in public
+                          else "commit list of a private repository")
             if not data:
                 break
             for c in data:
@@ -175,7 +184,9 @@ def main():
         full, sha, key, when = item
         if key in cache:
             return key, cache[key]
-        data, _ = req(f"{API}/repos/{full}/commits/{sha}")
+        data, _ = req(f"{API}/repos/{full}/commits/{sha}",
+                      what=f"commit {sha} of {full}" if full in public
+                      else "a commit of a private repository")
         files = (data or {}).get("files", []) or []
         out = defaultdict(int)
         for f in files:
