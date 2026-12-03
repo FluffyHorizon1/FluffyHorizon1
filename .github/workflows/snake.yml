@@ -9,7 +9,7 @@ name: Generate Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # daily at 00:00 UTC
+    - cron: "27 3 * * *"   # daily at 03:27 UTC
   workflow_dispatch:       # run manually the first time to seed the "output" branch
 
 permissions:

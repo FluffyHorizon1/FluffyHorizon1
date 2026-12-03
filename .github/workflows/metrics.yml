@@ -20,7 +20,7 @@ name: Metrics
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # daily at 00:00 UTC
+    - cron: "43 3 * * *"   # daily at 03:43 UTC
   workflow_dispatch:       # lets you run it manually the first time
     inputs:
       calendar_only:

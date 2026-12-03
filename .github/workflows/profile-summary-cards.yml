@@ -16,7 +16,7 @@ name: GitHub Profile Summary Cards
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # daily at 00:00 UTC
+    - cron: "11 3 * * *"   # daily at 03:11 UTC
   workflow_dispatch:       # run manually the first time to seed the folder
 
 permissions:
