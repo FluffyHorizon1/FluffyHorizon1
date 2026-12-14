@@ -4,7 +4,7 @@
 <g transform="translate(6,0)">
 <path fill="#959da5" transform="translate(0,6)" fill-rule="evenodd" d="M4.75 0a.75.75 0 01.75.75V2h5V.75a.75.75 0 011.5 0V2h1.25c.966 0 1.750.784 1.75 1.75v10.5A1.75 1.75 0 0113.25 16H2.75A1.75 1.75 0 011 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 014.75 0zm0 3.5h8.5a.25.25 0 01.25.25V6h-11V3.75a.25.25 0 01.25-.25h2zm-2.25 4v6.75c0 .138.112.25.25.25h10.5a.25.25 0 00.25-.25V7.5h-11z"/>
 <text x="24" y="19" class="h">Contributions calendar by language</text>
-<text x="819" y="19" class="s" text-anchor="end">2808 contributions in the last year</text>
+<text x="819" y="19" class="s" text-anchor="end">3151 contributions in the last year</text>
 </g>
 <text x="2" y="83">Mon</text>
 <text x="2" y="113">Wed</text>
@@ -191,13 +191,13 @@
 <g transform="translate(150,58)" clip-path="url(#c)"><title>2026-02-08: 0 contributions</title>
 <rect class="day" width="12" height="12" fill="#ebedf0"/>
 </g>
-<g transform="translate(150,73)" clip-path="url(#c)"><title>2026-02-09: 22 contributions · C++ 72%, C 24%, CMake 3%, Shell 1%</title>
+<g transform="translate(150,73)" clip-path="url(#c)"><title>2026-02-09: 34 contributions · C++ 72%, C 24%, CMake 3%, Shell 1%</title>
 <rect y="5.31" width="12" height="6.74" fill="#f34b7d" opacity="0.55"/>
 <rect y="3.09" width="12" height="2.27" fill="#555555" opacity="0.55"/>
 <rect y="1.55" width="12" height="1.60" fill="#DA3434" opacity="0.55"/>
 <rect y="0.00" width="12" height="1.60" fill="#89e051" opacity="0.55"/>
 </g>
-<g transform="translate(150,88)" clip-path="url(#c)"><title>2026-02-10: 2 contributions</title>
+<g transform="translate(150,88)" clip-path="url(#c)"><title>2026-02-10: 3 contributions</title>
 <rect width="12" height="12" fill="#9aa4ae" opacity="0.55"/>
 </g>
 <g transform="translate(150,103)" clip-path="url(#c)"><title>2026-02-11: 0 contributions</title>
@@ -212,7 +212,7 @@
 <g transform="translate(150,148)" clip-path="url(#c)"><title>2026-02-14: 0 contributions</title>
 <rect class="day" width="12" height="12" fill="#ebedf0"/>
 </g>
-<g transform="translate(165,58)" clip-path="url(#c)"><title>2026-02-15: 19 contributions · C 51%, C++ 35%, CMake 7%, Shell 6%</title>
+<g transform="translate(165,58)" clip-path="url(#c)"><title>2026-02-15: 37 contributions · C 51%, C++ 35%, CMake 7%, Shell 6%</title>
 <rect y="6.86" width="12" height="5.19" fill="#555555" opacity="0.55"/>
 <rect y="3.33" width="12" height="3.58" fill="#f34b7d" opacity="0.55"/>
 <rect y="1.66" width="12" height="1.71" fill="#DA3434" opacity="0.55"/>
@@ -221,7 +221,7 @@
 <g transform="translate(165,73)" clip-path="url(#c)"><title>2026-02-16: 0 contributions</title>
 <rect class="day" width="12" height="12" fill="#ebedf0"/>
 </g>
-<g transform="translate(165,88)" clip-path="url(#c)"><title>2026-02-17: 30 contributions · C 68%, C++ 31%, CMake 0%</title>
+<g transform="translate(165,88)" clip-path="url(#c)"><title>2026-02-17: 57 contributions · C 68%, C++ 31%, CMake 0%</title>
 <rect y="4.94" width="12" height="7.11" fill="#555555" opacity="0.55"/>
 <rect y="1.72" width="12" height="3.27" fill="#f34b7d" opacity="0.55"/>
 <rect y="0.00" width="12" height="1.77" fill="#DA3434" opacity="0.55"/>
@@ -416,16 +416,16 @@
 <g transform="translate(300,88)" clip-path="url(#c)"><title>2026-04-21: 0 contributions</title>
 <rect class="day" width="12" height="12" fill="#ebedf0"/>
 </g>
-<g transform="translate(300,103)" clip-path="url(#c)"><title>2026-04-22: 23 contributions · C 83%, C++ 11%, Shell 3%, Other languages 3%</title>
+<g transform="translate(300,103)" clip-path="url(#c)"><title>2026-04-22: 35 contributions · C 83%, C++ 11%, Shell 3%, Other languages 3%</title>
 <rect y="4.52" width="12" height="7.53" fill="#555555" opacity="0.55"/>
 <rect y="3.01" width="12" height="1.56" fill="#f34b7d" opacity="0.55"/>
 <rect y="1.51" width="12" height="1.56" fill="#89e051" opacity="0.55"/>
 <rect y="-0.00" width="12" height="1.56" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(300,118)" clip-path="url(#c)"><title>2026-04-23: 5 contributions · Shell 100%</title>
+<g transform="translate(300,118)" clip-path="url(#c)"><title>2026-04-23: 8 contributions · Shell 100%</title>
 <rect y="0.00" width="12" height="12.05" fill="#89e051" opacity="0.55"/>
 </g>
-<g transform="translate(300,133)" clip-path="url(#c)"><title>2026-04-24: 3 contributions · C 69%, C++ 17%, HTML 12%, CMake 1%</title>
+<g transform="translate(300,133)" clip-path="url(#c)"><title>2026-04-24: 4 contributions · C 69%, C++ 17%, HTML 12%, CMake 1%</title>
 <rect y="5.06" width="12" height="6.99" fill="#555555" opacity="0.55"/>
 <rect y="3.34" width="12" height="1.77" fill="#f34b7d" opacity="0.55"/>
 <rect y="1.67" width="12" height="1.72" fill="#e34c26" opacity="0.55"/>
@@ -718,13 +718,13 @@
 <g transform="translate(510,88)" clip-path="url(#c)"><title>2026-07-28: 0 contributions</title>
 <rect class="day" width="12" height="12" fill="#ebedf0"/>
 </g>
-<g transform="translate(510,103)" clip-path="url(#c)"><title>2026-07-29: 9 contributions · C 82%, C++ 16%, Shell 1%, Other languages 1%</title>
-<rect y="4.55" width="12" height="7.50" fill="#555555" opacity="0.55"/>
-<rect y="3.04" width="12" height="1.57" fill="#f34b7d" opacity="0.55"/>
-<rect y="1.52" width="12" height="1.57" fill="#89e051" opacity="0.55"/>
-<rect y="0.00" width="12" height="1.57" fill="#8b949e" opacity="0.55"/>
+<g transform="translate(510,103)" clip-path="url(#c)"><title>2026-07-29: 12 contributions · C 81%, C++ 17%, Shell 2%, Other languages 1%</title>
+<rect y="4.59" width="12" height="7.46" fill="#555555" opacity="0.55"/>
+<rect y="3.06" width="12" height="1.58" fill="#f34b7d" opacity="0.55"/>
+<rect y="1.53" width="12" height="1.58" fill="#89e051" opacity="0.55"/>
+<rect y="0.00" width="12" height="1.58" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(510,118)" clip-path="url(#c)"><title>2026-07-30: 1 contribution</title>
+<g transform="translate(510,118)" clip-path="url(#c)"><title>2026-07-30: 2 contributions</title>
 <rect width="12" height="12" fill="#9aa4ae" opacity="0.55"/>
 </g>
 <g transform="translate(510,133)" clip-path="url(#c)"><title>2026-07-31: 0 contributions</title>
@@ -918,11 +918,11 @@
 <rect y="1.84" width="12" height="2.83" fill="#f1e05a" opacity="0.55"/>
 <rect y="0.00" width="12" height="1.89" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(615,133)" clip-path="url(#c)"><title>2026-09-18: 49 contributions · C 57%, Dart 23%, C++ 17%, Other languages 3%</title>
-<rect y="6.00" width="12" height="6.05" fill="#555555" opacity="0.55"/>
-<rect y="3.60" width="12" height="2.45" fill="#00B4AB" opacity="0.55"/>
-<rect y="1.76" width="12" height="1.88" fill="#f34b7d" opacity="0.55"/>
-<rect y="0.00" width="12" height="1.81" fill="#8b949e" opacity="0.55"/>
+<g transform="translate(615,133)" clip-path="url(#c)"><title>2026-09-18: 60 contributions · C 62%, C++ 19%, Dart 16%, Other languages 3%</title>
+<rect y="5.49" width="12" height="6.56" fill="#555555" opacity="0.55"/>
+<rect y="3.52" width="12" height="2.02" fill="#f34b7d" opacity="0.55"/>
+<rect y="1.76" width="12" height="1.81" fill="#00B4AB" opacity="0.55"/>
+<rect y="-0.00" width="12" height="1.81" fill="#8b949e" opacity="0.55"/>
 </g>
 <g transform="translate(615,148)" clip-path="url(#c)"><title>2026-09-19: 29 contributions · Dart 92%, JavaScript 5%, Python 2%, Other languages 1%</title>
 <rect y="4.22" width="12" height="7.83" fill="#00B4AB" opacity="0.55"/>
@@ -1168,13 +1168,13 @@
 <rect y="1.73" width="12" height="1.78" fill="#e34c26" opacity="0.55"/>
 <rect y="0.00" width="12" height="1.78" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(765,133)" clip-path="url(#c)"><title>2026-11-27: 193 contributions · C++ 44%, C 26%, HTML 12%, Other languages 18%</title>
-<rect y="7.00" width="12" height="5.05" fill="#f34b7d" opacity="0.85"/>
-<rect y="3.96" width="12" height="3.09" fill="#555555" opacity="0.85"/>
-<rect y="2.05" width="12" height="1.96" fill="#e34c26" opacity="0.85"/>
-<rect y="0.00" width="12" height="2.10" fill="#8b949e" opacity="0.85"/>
+<g transform="translate(765,133)" clip-path="url(#c)"><title>2026-11-27: 196 contributions · C++ 43%, C 33%, HTML 10%, Other languages 15%</title>
+<rect y="7.27" width="12" height="4.78" fill="#f34b7d" opacity="0.85"/>
+<rect y="3.67" width="12" height="3.65" fill="#555555" opacity="0.85"/>
+<rect y="1.84" width="12" height="1.89" fill="#e34c26" opacity="0.85"/>
+<rect y="-0.00" width="12" height="1.89" fill="#8b949e" opacity="0.85"/>
 </g>
-<g transform="translate(765,148)" clip-path="url(#c)"><title>2026-11-28: 226 contributions · C++ 46%, Rust 15%, Python 14%, Other languages 25%</title>
+<g transform="translate(765,148)" clip-path="url(#c)"><title>2026-11-28: 229 contributions · C++ 46%, Rust 15%, Python 14%, Other languages 25%</title>
 <rect y="6.71" width="12" height="5.34" fill="#f34b7d" opacity="0.85"/>
 <rect y="4.78" width="12" height="1.98" fill="#dea584" opacity="0.85"/>
 <rect y="2.86" width="12" height="1.98" fill="#3572A5" opacity="0.85"/>
@@ -1186,26 +1186,26 @@
 <rect y="1.62" width="12" height="1.67" fill="#e34c26" opacity="1"/>
 <rect y="0.00" width="12" height="1.67" fill="#8b949e" opacity="1"/>
 </g>
-<g transform="translate(780,73)" clip-path="url(#c)"><title>2026-11-30: 319 contributions · Dart 83%, Python 12%, C++ 1%, Other languages 4%</title>
-<rect y="4.52" width="12" height="7.53" fill="#00B4AB" opacity="1"/>
-<rect y="3.01" width="12" height="1.56" fill="#3572A5" opacity="1"/>
-<rect y="1.51" width="12" height="1.56" fill="#f34b7d" opacity="1"/>
-<rect y="-0.00" width="12" height="1.56" fill="#8b949e" opacity="1"/>
+<g transform="translate(780,73)" clip-path="url(#c)"><title>2026-11-30: 323 contributions · Dart 81%, Python 12%, C++ 2%, Other languages 5%</title>
+<rect y="4.57" width="12" height="7.48" fill="#00B4AB" opacity="1"/>
+<rect y="3.05" width="12" height="1.57" fill="#3572A5" opacity="1"/>
+<rect y="1.52" width="12" height="1.57" fill="#f34b7d" opacity="1"/>
+<rect y="-0.00" width="12" height="1.57" fill="#8b949e" opacity="1"/>
 </g>
 <g transform="translate(780,88)" clip-path="url(#c)"><title>2026-12-01: 3 contributions · HTML 100%</title>
 <rect y="0.00" width="12" height="12.05" fill="#e34c26" opacity="0.55"/>
 </g>
-<g transform="translate(780,103)" clip-path="url(#c)"><title>2026-12-02: 212 contributions · C++ 24%, JavaScript 19%, Python 17%, Other languages 41%</title>
-<rect y="9.17" width="12" height="2.88" fill="#f34b7d" opacity="0.85"/>
-<rect y="6.87" width="12" height="2.35" fill="#f1e05a" opacity="0.85"/>
-<rect y="4.87" width="12" height="2.05" fill="#3572A5" opacity="0.85"/>
-<rect y="0.00" width="12" height="4.92" fill="#8b949e" opacity="0.85"/>
+<g transform="translate(780,103)" clip-path="url(#c)"><title>2026-12-02: 213 contributions · C++ 25%, JavaScript 18%, Python 16%, Other languages 40%</title>
+<rect y="8.97" width="12" height="3.08" fill="#f34b7d" opacity="0.85"/>
+<rect y="6.78" width="12" height="2.25" fill="#f1e05a" opacity="0.85"/>
+<rect y="4.78" width="12" height="2.04" fill="#3572A5" opacity="0.85"/>
+<rect y="-0.00" width="12" height="4.83" fill="#8b949e" opacity="0.85"/>
 </g>
-<g transform="translate(780,118)" clip-path="url(#c)"><title>2026-12-03: 331 contributions · Python 42%, Rust 35%, C 9%, Other languages 15%</title>
-<rect y="7.45" width="12" height="4.60" fill="#3572A5" opacity="1"/>
-<rect y="3.64" width="12" height="3.86" fill="#dea584" opacity="1"/>
-<rect y="1.82" width="12" height="1.87" fill="#555555" opacity="1"/>
-<rect y="0.00" width="12" height="1.87" fill="#8b949e" opacity="1"/>
+<g transform="translate(780,118)" clip-path="url(#c)"><title>2026-12-03: 333 contributions · Python 37%, Rust 31%, C 16%, Other languages 16%</title>
+<rect y="7.60" width="12" height="4.45" fill="#3572A5" opacity="1"/>
+<rect y="3.92" width="12" height="3.73" fill="#dea584" opacity="1"/>
+<rect y="1.96" width="12" height="2.01" fill="#555555" opacity="1"/>
+<rect y="0.00" width="12" height="2.01" fill="#8b949e" opacity="1"/>
 </g>
 <g transform="translate(780,133)" clip-path="url(#c)"><title>2026-12-04: 1 contribution</title>
 <rect width="12" height="12" fill="#9aa4ae" opacity="0.55"/>
@@ -1224,17 +1224,17 @@
 <g transform="translate(795,88)" clip-path="url(#c)"><title>2026-12-08: 3 contributions</title>
 <rect width="12" height="12" fill="#9aa4ae" opacity="0.55"/>
 </g>
-<g transform="translate(795,103)" clip-path="url(#c)"><title>2026-12-09: 48 contributions · Python 76%, Shell 11%, HTML 7%, Other languages 6%</title>
-<rect y="4.77" width="12" height="7.28" fill="#3572A5" opacity="0.55"/>
-<rect y="3.18" width="12" height="1.64" fill="#89e051" opacity="0.55"/>
-<rect y="1.59" width="12" height="1.64" fill="#e34c26" opacity="0.55"/>
-<rect y="0.00" width="12" height="1.64" fill="#8b949e" opacity="0.55"/>
+<g transform="translate(795,103)" clip-path="url(#c)"><title>2026-12-09: 51 contributions · Python 75%, Shell 12%, HTML 7%, Other languages 6%</title>
+<rect y="4.80" width="12" height="7.25" fill="#3572A5" opacity="0.55"/>
+<rect y="3.20" width="12" height="1.65" fill="#89e051" opacity="0.55"/>
+<rect y="1.60" width="12" height="1.65" fill="#e34c26" opacity="0.55"/>
+<rect y="0.00" width="12" height="1.65" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(795,118)" clip-path="url(#c)"><title>2026-12-10: 75 contributions · Rust 38%, Python 29%, C++ 26%, Other languages 7%</title>
-<rect y="7.86" width="12" height="4.19" fill="#dea584" opacity="0.55"/>
-<rect y="4.69" width="12" height="3.22" fill="#3572A5" opacity="0.55"/>
-<rect y="1.82" width="12" height="2.91" fill="#f34b7d" opacity="0.55"/>
-<rect y="0.00" width="12" height="1.87" fill="#8b949e" opacity="0.55"/>
+<g transform="translate(795,118)" clip-path="url(#c)"><title>2026-12-10: 79 contributions · Rust 35%, Python 29%, C++ 25%, Other languages 11%</title>
+<rect y="8.05" width="12" height="4.00" fill="#dea584" opacity="0.55"/>
+<rect y="4.72" width="12" height="3.39" fill="#3572A5" opacity="0.55"/>
+<rect y="1.89" width="12" height="2.88" fill="#f34b7d" opacity="0.55"/>
+<rect y="0.00" width="12" height="1.94" fill="#8b949e" opacity="0.55"/>
 </g>
 <g transform="translate(795,133)" clip-path="url(#c)"><title>2026-12-11: 3 contributions</title>
 <rect width="12" height="12" fill="#9aa4ae" opacity="0.55"/>
@@ -1245,19 +1245,28 @@
 <rect y="1.70" width="12" height="1.75" fill="#89e051" opacity="0.55"/>
 <rect y="-0.00" width="12" height="1.75" fill="#8b949e" opacity="0.55"/>
 </g>
-<g transform="translate(810,58)" clip-path="url(#c)"><title>2026-12-13: 0 contributions</title>
-<rect class="day" width="12" height="12" fill="#ebedf0"/>
+<g transform="translate(810,58)" clip-path="url(#c)"><title>2026-12-13: 110 contributions · Rust 51%, TypeScript 20%, Python 13%, Other languages 16%</title>
+<rect y="6.16" width="12" height="5.89" fill="#dea584" opacity="0.7"/>
+<rect y="3.82" width="12" height="2.39" fill="#3178c6" opacity="0.7"/>
+<rect y="1.91" width="12" height="1.96" fill="#3572A5" opacity="0.7"/>
+<rect y="-0.00" width="12" height="1.96" fill="#8b949e" opacity="0.7"/>
 </g>
-<rect x="30.0" y="176" width="10" height="10" rx="2" fill="#00B4AB"/><text x="45.0" y="185">Dart 52.7%</text>
-<rect x="191.0" y="176" width="10" height="10" rx="2" fill="#3572A5"/><text x="206.0" y="185">Python 9.6%</text>
-<rect x="352.0" y="176" width="10" height="10" rx="2" fill="#f1e05a"/><text x="367.0" y="185">JavaScript 8.8%</text>
-<rect x="513.0" y="176" width="10" height="10" rx="2" fill="#555555"/><text x="528.0" y="185">C 8.5%</text>
-<rect x="674.0" y="176" width="10" height="10" rx="2" fill="#f34b7d"/><text x="689.0" y="185">C++ 7.8%</text>
-<rect x="30.0" y="196" width="10" height="10" rx="2" fill="#dea584"/><text x="45.0" y="205">Rust 7.6%</text>
-<rect x="191.0" y="196" width="10" height="10" rx="2" fill="#e34c26"/><text x="206.0" y="205">HTML 2.4%</text>
-<rect x="352.0" y="196" width="10" height="10" rx="2" fill="#89e051"/><text x="367.0" y="205">Shell 0.8%</text>
-<rect x="513.0" y="196" width="10" height="10" rx="2" fill="#DA5B0B"/><text x="528.0" y="205">Jupyter Notebook 0.5%</text>
-<rect x="674.0" y="196" width="10" height="10" rx="2" fill="#DA3434"/><text x="689.0" y="205">CMake 0.5%</text>
+<g transform="translate(810,73)" clip-path="url(#c)"><title>2026-12-14: 124 contributions · C++ 45%, JavaScript 16%, Python 15%, Other languages 25%</title>
+<rect y="6.75" width="12" height="5.30" fill="#f34b7d" opacity="0.7"/>
+<rect y="4.81" width="12" height="1.99" fill="#f1e05a" opacity="0.7"/>
+<rect y="2.87" width="12" height="1.99" fill="#3572A5" opacity="0.7"/>
+<rect y="0.00" width="12" height="2.92" fill="#8b949e" opacity="0.7"/>
+</g>
+<rect x="30.0" y="176" width="10" height="10" rx="2" fill="#00B4AB"/><text x="45.0" y="185">Dart 45.9%</text>
+<rect x="191.0" y="176" width="10" height="10" rx="2" fill="#555555"/><text x="206.0" y="185">C 13.0%</text>
+<rect x="352.0" y="176" width="10" height="10" rx="2" fill="#f34b7d"/><text x="367.0" y="185">C++ 9.5%</text>
+<rect x="513.0" y="176" width="10" height="10" rx="2" fill="#3572A5"/><text x="528.0" y="185">Python 9.1%</text>
+<rect x="674.0" y="176" width="10" height="10" rx="2" fill="#dea584"/><text x="689.0" y="185">Rust 8.9%</text>
+<rect x="30.0" y="196" width="10" height="10" rx="2" fill="#f1e05a"/><text x="45.0" y="205">JavaScript 7.7%</text>
+<rect x="191.0" y="196" width="10" height="10" rx="2" fill="#e34c26"/><text x="206.0" y="205">HTML 2.2%</text>
+<rect x="352.0" y="196" width="10" height="10" rx="2" fill="#89e051"/><text x="367.0" y="205">Shell 0.9%</text>
+<rect x="513.0" y="196" width="10" height="10" rx="2" fill="#3178c6"/><text x="528.0" y="205">TypeScript 0.9%</text>
+<rect x="674.0" y="196" width="10" height="10" rx="2" fill="#DA3434"/><text x="689.0" y="205">CMake 0.6%</text>
 <rect x="30.0" y="216" width="10" height="10" rx="2" fill="#9aa4ae"/><text x="45.0" y="225">Non-code activity</text>
 <rect x="191.0" y="216" width="10" height="10" rx="2" fill="#ebedf0"/><text x="206.0" y="225">No contributions</text>
 </svg>
