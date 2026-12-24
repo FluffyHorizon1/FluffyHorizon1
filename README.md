@@ -34,7 +34,7 @@ A production-grade **C++ telemetry agent** with mTLS, anti-tamper mechanisms, an
 
 **Tech:** `C++20` • `OpenSSL` • `mTLS` • `Linux Kernel Modules`
 
-### 🔒 [z-messanger](https://github.com/FluffyHorizon1/z-messanger)
+### 🔒 [z-messenger](https://github.com/FluffyHorizon1/z-messenger)
 
 **Z** — a zero-trust, end-to-end encrypted messenger where messages live **only** on the two devices that exchanged them. No accounts, no phone numbers, no server storage: the relay is a zero-knowledge, RAM-only pipe shuttling opaque ciphertext it can't read, alter, or forge.
 
